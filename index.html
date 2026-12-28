@@ -101,7 +101,7 @@ function inv4(m){const r=new Float32Array(16),a=[];for(let i=0;i<4;i++)a.push([m
 /* ---------- the lighter one-eye film: phones, PCs, and headsets that refuse the full one ---------- */
 const LIGHT={hevc:'light.mp4',h264:'light-h264.mp4'};let lightFail=false,plain=false;
 const lightIsHevc=()=>!!LIGHT.hevc&&!plain&&!lightFail&&!!document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L153.90"');
-const lightURL=()=>(lightIsHevc()?LIGHT.hevc:LIGHT.h264)+'?'+VER;
+const lightURL=()=>(lightIsHevc()?LIGHT.hevc:LIGHT.h264)+'?2';
 
 /* ---------- VR: fetch the full-quality stereo film in pieces and start as soon as playback can keep up ---------- */
 const film=document.createElement('video');film.playsInline=true;film.loop=true;film.preload='auto';film.setAttribute('playsinline','');film.className='off';document.body.append(film);
