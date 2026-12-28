@@ -1,6 +1,6 @@
 // Lets a video player read the numbered pieces in v/ as one ordinary file called film.mp4.
 const q=new URL(self.location).searchParams,PART=+q.get('part'),SIZE=+q.get('bytes'),V=q.get('v');
-const url=i=>new URL(`v/${String(i).padStart(2,'0')}.bin?${V}`,self.registration.scope).href,wait=ms=>new Promise(r=>setTimeout(r,ms));
+const url=i=>new URL(`v/${String(i).padStart(2,'0')}.mp4?${V}`,self.registration.scope).href,wait=ms=>new Promise(r=>setTimeout(r,ms));
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 async function piece(i,off){

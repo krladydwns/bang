@@ -65,7 +65,7 @@ video.off{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-e
 (async()=>{'use strict';
 const $=i=>document.getElementById(i),go=$('go'),note=$('note'),alt=$('alt'),ui=$('ui'),poster=$('poster'),cv=$('cv'),tip=$('tip');
 const VER='1',F=/*F*/{bytes:409360206,part:8000000,codec:'hvc1.1.6.L183.90',need:[1,2,3,6,14,24,31,34,41,47,50,54,58,65,72,82,89,97,103,110,116,123,129,131,133,137,140,143,146,149,151,155,158,161,164,166,168,170,172,174,177,181,185,190,194,198,203,208,214,216,224,232,240,248,256,266,276,286,295,305,314,325,335,338,338,340,340,341,342,344,345,348,350,353,355,361,366,372,379,386,392,403,409,410]}/**/;
-const PARTS=Math.ceil(F.bytes/F.part),sizeOf=i=>i<PARTS-1?F.part:F.bytes-F.part*(PARTS-1),partURL=i=>`v/${String(i).padStart(2,'0')}.bin?${VER}`;
+const PARTS=Math.ceil(F.bytes/F.part),sizeOf=i=>i<PARTS-1?F.part:F.bytes-F.part*(PARTS-1),partURL=i=>`v/${String(i).padStart(2,'0')}.mp4?${VER}`;
 const ua=navigator.userAgent,headset=/OculusBrowser|Quest|Pico|Wolvic/i.test(ua),phone=!headset&&/Android|iPhone|iPad|iPod/i.test(ua);
 let xr=false;try{xr=!!navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr')}catch(e){}
 document.documentElement.dataset.mode=xr&&!phone?'vr':'view';
