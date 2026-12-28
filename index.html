@@ -163,7 +163,7 @@ function flat(){const d=document.createElement('div');d.id='flat';d.innerHTML=`<
 let view=null;
 function startView(){
   if(view)return;const v=document.createElement('video');view=v;v.playsInline=true;v.setAttribute('playsinline','');v.loop=true;v.src=lightURL();v.addEventListener('error',()=>{if(lightIsHevc()){lightFail=true;v.src=lightURL();v.play().catch(()=>{})}});v.className='off';document.body.append(v);
-  const gl=cv.getContext('webgl2',{antialias:false,alpha:false});if(!gl){v.className='';v.controls=true;v.style.cssText='position:fixed;inset:0;width:100%;height:100%;background:#000';v.play();return}
+  const gl=cv.getContext('webgl2',{antialias:false,alpha:false});if(!gl){ui.classList.add('gone');v.className='';v.controls=true;v.style.cssText='position:fixed;inset:0;width:100%;height:100%;background:#000';v.play();return}
   const P=pano(gl);let yaw=0,pitch=0,q=null,base=null,drag=null,moved=0;cv.style.display='block';
   const orient=e=>{if(e.alpha==null)return;const D=Math.PI/180,x=e.beta*D/2,y=e.alpha*D/2,z=-e.gamma*D/2,c1=Math.cos(x),c2=Math.cos(y),c3=Math.cos(z),s1=Math.sin(x),s2=Math.sin(y),s3=Math.sin(z);
     let a=[s1*c2*c3+c1*s2*s3,c1*s2*c3-s1*c2*s3,c1*c2*s3-s1*s2*c3,c1*c2*c3+s1*s2*s3];const mul=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
