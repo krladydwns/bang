@@ -114,6 +114,7 @@ film.addEventListener('error',()=>{                       // full film refuses t
   if(!film.src)return;if(mode==='light'){if(lightIsHevc()){lightFail=true;source('light')}return}
   if(mode==='stream'){if(full)source('full');else waiting=true}
   else{source('light');note.textContent='이 기기에서는 가벼운 화질로 재생됩니다.'}});
+let stall=0;film.addEventListener('waiting',()=>{clearTimeout(stall);stall=setTimeout(()=>{if(mode==='stream'&&full&&film.readyState<3)source('full')},1500)});film.addEventListener('playing',()=>clearTimeout(stall));
 async function helper(){                                   // small background script that lets the player read the pieces as one file
   try{const sw=navigator.serviceWorker,q=`sw.js?part=${F.part}&bytes=${F.bytes}&v=${VER}`,ok=()=>!!sw.controller&&sw.controller.scriptURL.endsWith(q);
     await sw.register(q);if(ok())return true;
@@ -131,7 +132,7 @@ async function fetchFilm(early){
     for(let a=0;;a++){let n=0;try{const r=await fetch(url);if(!r.ok)throw Error(r.status);const rd=r.body.getReader(),ch=[];t0=t0||performance.now();
         for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;got+=value.length;fresh+=value.length;show()}
         const b=new Blob(ch);if(b.size!==sizeOf(i))throw Error('size');
-        if(cache)try{await cache.put(url,new Response(b));safe[i]=true}catch(e){stream=false;cache=null}
+        if(cache)try{await cache.put(url,new Response(b));safe[i]=true}catch(e){stream=false;cache=null;const c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(c)c.postMessage('direct')}
         show();return b}
       catch(e){got-=n;show();if(a>=6)throw e;await wait(600*2**a)}}};
   show();let next=0;await Promise.all(Array.from({length:LANES},async()=>{while(next<PARTS){const i=next++;out[i]=await one(i)}}));
@@ -143,6 +144,7 @@ async function enterVR(){
   catch(e){film.pause();note.textContent='VR 화면을 열지 못했습니다. 버튼을 한 번 더 누르거나 아래 플레이어로 보세요.';offerFlat();return}
   s.addEventListener('end',()=>{active=null;film.pause();label('다시 들어가기');go.onclick=enterVR;plain?offerFlat():offerPlain();if(full&&mode==='stream')source('full')});
   s.addEventListener('select',()=>film.paused?film.play():film.pause());
+  try{const r=[90,120,60].find(x=>(s.supportedFrameRates||[]).includes(x));if(r)s.updateTargetFrameRate(r).catch(()=>{})}catch(e){}   // a multiple of the film's 30 frames, so motion stays even
   const space=await s.requestReferenceSpace('local');let layered=false,P=null;
   const layer=()=>{if(plain||!window.XRMediaBinding||P)return false;try{
     s.updateRenderState({layers:[new XRMediaBinding(s).createEquirectLayer(film,{space,layout:mode==='light'?'mono':'stereo-top-bottom'})]});return true}catch(e){console.warn('layer',e);return false}};

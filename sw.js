@@ -3,9 +3,10 @@ const q=new URL(self.location).searchParams,PART=+q.get('part'),SIZE=+q.get('byt
 const url=i=>new URL(`v/${String(i).padStart(2,'0')}.mp4?${V}`,self.registration.scope).href,wait=ms=>new Promise(r=>setTimeout(r,ms));
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+let direct=false;self.addEventListener('message',e=>{if(e.data==='direct')direct=true});   // the page could not store pieces, so fetch them here
 async function piece(i,off){
   const c=await caches.open('bigbang-'+V);
-  for(let n=0;n<130&&!off();n++){const h=await c.match(url(i));if(h)return h.blob();await wait(150)}   // the page is still fetching it
+  for(let n=0;n<60&&!off();n++){const h=await c.match(url(i));if(h)return h.blob();if(direct)break;await wait(150)}   // the page is still fetching it
   const r=await fetch(url(i));if(!r.ok)throw Error(r.status);return r.blob();
 }
 self.addEventListener('fetch',e=>{
